@@ -31,3 +31,9 @@ footer { color: var(--muted); font-size: .9rem; padding-top: 3rem; padding-botto
 .fade { animation: fade .6s ease both; }
 @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+.banner { background: repeating-linear-gradient(45deg, #f5c518, #f5c518 14px, #1a1a1a 14px, #1a1a1a 28px); color: #fff; text-align: center; font-size: .85rem; padding: 0; }
+.banner { position: relative; }
+.banner::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,.72); }
+.banner { isolation: isolate; padding: .45rem 1rem; }
+.banner, .banner * { font-weight: 600; }
