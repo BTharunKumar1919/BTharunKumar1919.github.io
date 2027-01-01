@@ -13,4 +13,16 @@ const { Content } = await render(post);
   <h1 style="margin-top:.5rem">{post.data.title}</h1>
   <p class="lead">{post.data.date.toLocaleDateString('en-GB', { dateStyle: 'long' })}</p>
   <Content />
+  <script is:inline>
+    // Counts a "read" once when a visitor scrolls ~70% through the post. No personal data.
+    let counted = false;
+    addEventListener('scroll', () => {
+      if (counted) return;
+      const h = document.documentElement;
+      if ((scrollY + innerHeight) / h.scrollHeight >= 0.7 && window.goatcounter && window.goatcounter.count) {
+        counted = true;
+        window.goatcounter.count({ path: 'read' + location.pathname, title: 'Read: ' + document.title, event: true });
+      }
+    }, { passive: true });
+  </script>
 </Base>
