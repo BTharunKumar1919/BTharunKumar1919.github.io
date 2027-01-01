@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 const posts = (await getCollection('blog'))
   .filter((p) => !p.data.draft)
   .sort((a, b) => +b.data.date - +a.data.date);
+const highlights = posts.filter((p) => p.data.featured).slice(0, 3);
 const types = [
   { name: 'Story', desc: 'One experience told with what happened, what I felt, and what I learned.' },
   { name: 'Explainer', desc: 'Something I understand well, explained in plain words.' },
@@ -22,7 +23,17 @@ const types = [
       </button>
     ))}
   </div>
-  <p><button class="tag" id="all">Show all posts</button></p>
+  <div id="highlights">
+    {highlights.length > 0 && <h2>Highlights</h2>}
+    {highlights.map((p) => (
+      <a class="card" style="display:block;color:inherit" href={`/blog/${p.id}/`}>
+        <span class="tag">{p.data.type}</span>
+        <strong>{p.data.title}</strong><br />
+        <small>{p.data.date.toLocaleDateString('en-GB', { dateStyle: 'medium' })}</small>
+        <p style="margin:.3rem 0">{p.data.description}</p>
+      </a>
+    ))}
+  </div>
   <div id="results" hidden>
     <h2 id="heading"></h2>
     <p><button class="tag" id="back">← Back to types</button></p>
@@ -40,9 +51,9 @@ const types = [
   <script is:inline>
     const types = document.getElementById('types');
     const results = document.getElementById('results');
-    const allBtn = document.getElementById('all');
+    const hl = document.getElementById('highlights');
     function show(type) {
-      types.hidden = true; allBtn.parentElement.hidden = true; results.hidden = false;
+      types.hidden = true; hl.hidden = true; results.hidden = false;
       document.getElementById('heading').textContent = type === 'all' ? 'All posts' : type;
       let n = 0;
       document.querySelectorAll('.post').forEach((c) => {
@@ -53,9 +64,8 @@ const types = [
       document.getElementById('empty').hidden = n > 0;
     }
     document.querySelectorAll('.tile').forEach((b) => b.addEventListener('click', () => show(b.dataset.type)));
-    allBtn.addEventListener('click', () => show('all'));
     document.getElementById('back').addEventListener('click', () => {
-      results.hidden = true; types.hidden = false; allBtn.parentElement.hidden = false;
+      results.hidden = true; types.hidden = false; hl.hidden = false;
     });
   </script>
 </Base>
