@@ -76,7 +76,7 @@ const colleges = uniq(shown.map((p) => p.college));
         });
       } else {
         const groups = {};
-        items.forEach((p) => p.topics.forEach((t) => (groups[t] = groups[t] || []).push(p)));
+        items.forEach((p) => (groups[p.group] = groups[p.group] || []).push(p));
         Object.keys(groups).sort().forEach((t) => {
           el.appendChild(heading(t));
           groups[t].forEach((p) => el.appendChild(card(p)));
