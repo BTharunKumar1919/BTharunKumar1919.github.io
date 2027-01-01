@@ -1,19 +1,33 @@
 ---
 import Base from '../layouts/Base.astro';
-// Rough structure: add entries here. Each can link to a blog post for the full story.
-const experiences = [
-  { when: '2026', kind: 'Conference', title: 'FMFP 2026, NIT Rourkela', link: '' },
-  { when: '2026', kind: 'Internship', title: 'Simulation & Development Intern, Caterpillar', link: '' },
+// Milestones. Add entries here; set `link` to a blog post path to add a "Read the story" link.
+const milestones = [
+  { when: 'Aug 2023', kind: 'Start', title: 'Began B.Tech in Mechanical Engineering at IIT Madras', link: '' },
+  { when: 'Nov 2024', kind: 'Research', title: 'First research project: motorcycle dynamics modeling', link: '' },
+  { when: 'Jun 2025', kind: 'Competition', title: 'Won 1st place, Caterpillar Tech Challenge 2025', link: '' },
+  { when: 'Nov 2025', kind: 'Research', title: 'Started the LVAD (blood pump) project', link: '' },
+  { when: 'Jun 2026', kind: 'Industry', title: 'Simulation & Development Intern, Caterpillar', link: '' },
+  { when: 'Dec 2026', kind: 'Conference', title: 'Presented at FMFP 2026, NIT Rourkela', link: '' },
 ];
 ---
 <Base title="Experiences | B Tharun Kumar">
   <h1>Experiences</h1>
-  <p class="lead">Conferences, internships, travel and other moments, academic and personal. Structure only for now.</p>
-  {experiences.map((e) => (
-    <div class="card">
-      <small>{e.when} · {e.kind}</small><br />
-      <strong>{e.title}</strong>
-      {e.link && <div><a href={e.link}>Read the story</a></div>}
-    </div>
-  ))}
+  <p class="lead">Milestones along the way: academic and personal. Some will link to longer stories on the blog.</p>
+  <ol class="timeline">
+    {milestones.map((m) => (
+      <li class="tl-item">
+        <span class="tl-dot"></span>
+        <div class="card">
+          <small>{m.when} · {m.kind}</small><br />
+          <strong>{m.title}</strong>
+          {m.link && <div><a href={m.link}>Read the story</a></div>}
+        </div>
+      </li>
+    ))}
+  </ol>
+  <script is:inline>
+    const items = document.querySelectorAll('.tl-item');
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.2 });
+    items.forEach((i) => io.observe(i));
+  </script>
 </Base>

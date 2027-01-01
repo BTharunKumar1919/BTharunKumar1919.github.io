@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { projects, researchInterests } from '../data/projects';
 const shown = projects.filter((p) => !p.hidden);
+const othersCount = shown.filter((p) => !p.featured).length;
 const uniq = (xs: string[]) => [...new Set(xs)].sort();
 const topics = uniq(shown.flatMap((p) => p.topics));
 const levels = uniq(shown.map((p) => p.level));
@@ -33,12 +34,18 @@ const colleges = uniq(shown.map((p) => p.college));
     </p>
   </div>
 
+  <h2 style="margin-top:1.5rem">Highlights</h2>
   <div id="list"></div>
+  <details id="others" style="margin-top:2.5rem">
+    <summary><strong>Other things I've worked on</strong> <small>({othersCount})</small></summary>
+    <div id="otherList"></div>
+  </details>
   <script is:inline type="application/json" id="data" set:html={JSON.stringify(shown)} />
   <script is:inline>
     const data = JSON.parse(document.getElementById('data').textContent);
     const state = { sort: 'time', interest: 'all', topic: 'all', level: 'all', college: 'all' };
     const list = document.getElementById('list');
+    const otherList = document.getElementById('otherList');
     const fmt = (p) => p.start + (p.end ? ' to ' + p.end : ' to now');
     const card = (p) => {
       const d = document.createElement('div');
@@ -57,30 +64,34 @@ const colleges = uniq(shown.map((p) => p.college));
       return d;
     };
     const heading = (txt) => { const h = document.createElement('h2'); h.textContent = txt; return h; };
-    function render() {
-      list.replaceChildren();
-      const items = data.filter((p) =>
-        (state.interest === 'all' || p.interests.includes(state.interest)) &&
-        (state.topic === 'all' || p.topics.includes(state.topic)) &&
-        (state.level === 'all' || p.level === state.level) &&
-        (state.college === 'all' || p.college === state.college));
+    function fill(el, items) {
+      el.replaceChildren();
       if (state.sort === 'time') {
         items.sort((a, b) => b.start.localeCompare(a.start));
         let year = '';
         items.forEach((p) => {
           const y = p.start.slice(0, 4);
-          if (y !== year) { year = y; list.appendChild(heading(y)); }
-          list.appendChild(card(p));
+          if (y !== year) { year = y; el.appendChild(heading(y)); }
+          el.appendChild(card(p));
         });
       } else {
         const groups = {};
         items.forEach((p) => p.topics.forEach((t) => (groups[t] = groups[t] || []).push(p)));
         Object.keys(groups).sort().forEach((t) => {
-          list.appendChild(heading(t));
-          groups[t].forEach((p) => list.appendChild(card(p)));
+          el.appendChild(heading(t));
+          groups[t].forEach((p) => el.appendChild(card(p)));
         });
       }
-      if (!items.length) list.textContent = 'Nothing matches these filters.';
+      if (!items.length) el.textContent = 'Nothing matches these filters.';
+    }
+    function render() {
+      const items = data.filter((p) =>
+        (state.interest === 'all' || p.interests.includes(state.interest)) &&
+        (state.topic === 'all' || p.topics.includes(state.topic)) &&
+        (state.level === 'all' || p.level === state.level) &&
+        (state.college === 'all' || p.college === state.college));
+      fill(list, items.filter((p) => p.featured));
+      fill(otherList, items.filter((p) => !p.featured));
     }
     document.querySelectorAll('button[data-sort]').forEach((b) => b.addEventListener('click', () => {
       state.sort = b.dataset.sort;

@@ -38,3 +38,8 @@ footer { color: var(--muted); font-size: .9rem; padding-top: 3rem; padding-botto
 .banner { isolation: isolate; padding: .45rem 1rem; }
 .banner, .banner * { font-weight: 600; }
 .controls p { margin: .4rem 0; }
+.timeline { list-style: none; margin: 2rem 0; padding: 0 0 0 1.5rem; border-left: 2px solid var(--line); }
+.tl-item { position: relative; opacity: 0; transform: translateY(16px); transition: opacity .6s, transform .6s; }
+.tl-item.in { opacity: 1; transform: none; }
+.tl-dot { position: absolute; left: calc(-1.5rem - 7px); top: 1.4rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg); }
+details summary { cursor: pointer; }

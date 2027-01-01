@@ -1,5 +1,6 @@
 // Edit this file to add or hide projects. No descriptions yet (structure only).
-// hidden: true keeps an entry in the data but does not show it on the site.
+// featured: true shows it under Highlights; otherwise it goes in the collapsible "Other things" list.
+// hidden: true keeps an entry in the data but does not show it anywhere.
 export interface Project {
   title: string;
   start: string; // YYYY-MM
@@ -8,6 +9,7 @@ export interface Project {
   college: string;
   topics: string[];
   interests: string[]; // ties to your research interests
+  featured?: boolean; // true = highlight; false/omitted = "Other things I've worked on"
   hidden?: boolean;
 }
 
@@ -26,6 +28,7 @@ export const projects: Project[] = [
     college: 'IIT Madras',
     topics: ['Fluid mechanics', 'Turbomachinery', 'Biomedical flows', 'CFD'],
     interests: ['Modeling'],
+    featured: true,
   },
   {
     title: 'Caterpillar Tech Challenge 2025',
@@ -35,5 +38,15 @@ export const projects: Project[] = [
     college: 'IIT Madras',
     topics: ['Sensing', 'CFD', 'Competition'],
     interests: ['Modeling'],
+    featured: true,
   },
+  // ---- Other things I've worked on ----
+  { title: 'Motorcycle dynamics (11-DOF model)', start: '2024-11', end: '2025-06', level: 'Undergrad', college: 'IIT Madras', topics: ['Dynamics', 'Simulation'], interests: ['Modeling'] },
+  { title: 'Boring-bar vibration: Kalman filter force estimation', start: '2025-07', end: '2025-11', level: 'Undergrad', college: 'IIT Madras', topics: ['Estimation', 'Vibrations'], interests: ['Estimation and data assimilation'] },
+  { title: '2D thermal CFD solvers', start: '2025-07', end: '2025-11', level: 'Undergrad', college: 'IIT Madras', topics: ['CFD', 'Heat transfer'], interests: ['Modeling'] },
+  { title: 'Autonomous wall-following robot', start: '2025-04', end: '2025-05', level: 'Undergrad', college: 'IIT Madras', topics: ['Control', 'Robotics'], interests: ['Feedback control'] },
+  { title: 'Optimal control of series plug-in hybrid vehicles', start: '2026-04', end: '2026-05', level: 'Undergrad', college: 'IIT Madras', topics: ['Control', 'Energy systems'], interests: ['Feedback control'] },
+  { title: 'Quadruple-tank state estimation and MPC', start: '2026-07', end: '2026-11', level: 'Undergrad', college: 'IIT Madras', topics: ['Estimation', 'Control'], interests: ['Estimation and data assimilation', 'Feedback control'] },
+  { title: 'Boring-bar active vibration control with RL', start: '2026-07', end: '2026-11', level: 'Undergrad', college: 'IIT Madras', topics: ['Control', 'Vibrations', 'Machine learning'], interests: ['Feedback control'] },
+  { title: 'Design of evaporators and reboilers', start: '2026-07', end: '2026-11', level: 'Undergrad', college: 'IIT Madras', topics: ['Heat transfer', 'Design tools'], interests: ['Modeling'] },
 ];
