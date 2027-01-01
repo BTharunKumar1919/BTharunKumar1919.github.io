@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+const projects = [
+  { title: 'Example project', desc: 'Replace with a one-line description.', tags: ['demo'] },
+  { title: 'Another project', desc: 'Replace with a one-line description.', tags: ['demo', 'ideas'] },
+];
+const allTags = [...new Set(projects.flatMap((p) => p.tags))];
+---
+<Base title="Projects | B Tharun Kumar">
+  <h1>Projects</h1>
+  <p>
+    <button class="tag on" data-tag="all">all</button>
+    {allTags.map((t) => <button class="tag" data-tag={t}>{t}</button>)}
+  </p>
+  {projects.map((p) => (
+    <div class="card" data-tags={p.tags.join(',')}>
+      <strong>{p.title}</strong><br />{p.desc}
+    </div>
+  ))}
+  <script is:inline>
+    const btns = document.querySelectorAll('button[data-tag]');
+    btns.forEach((b) => b.addEventListener('click', () => {
+      btns.forEach((x) => x.classList.toggle('on', x === b));
+      document.querySelectorAll('.card[data-tags]').forEach((c) => {
+        c.style.display = b.dataset.tag === 'all' || c.dataset.tags.split(',').includes(b.dataset.tag) ? '' : 'none';
+      });
+    }));
+  </script>
+</Base>

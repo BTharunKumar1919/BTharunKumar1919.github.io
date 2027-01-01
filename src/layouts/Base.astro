@@ -1,0 +1,37 @@
+---
+import '../styles/global.css';
+const { title = 'B Tharun Kumar', description = 'Homepage of B Tharun Kumar' } = Astro.props;
+const path = Astro.url.pathname;
+const links = [['Home', '/'], ['Research', '/research/'], ['Projects', '/projects/'], ['Blog', '/blog/']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <script is:inline>
+      const t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = t;
+    </script>
+  </head>
+  <body>
+    <header>
+      <a href="/" style="color:var(--fg);font-weight:600">B Tharun Kumar</a>
+      <nav>
+        {links.map(([n, h]) => <a href={h} class={path === h ? 'active' : ''}>{n}</a>)}
+        <button id="theme" aria-label="Toggle dark mode">◐</button>
+      </nav>
+    </header>
+    <main class="fade"><slot /></main>
+    <footer>© {new Date().getFullYear()} B Tharun Kumar</footer>
+    <script is:inline>
+      document.getElementById('theme').addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('theme', next);
+      });
+    </script>
+  </body>
+</html>
