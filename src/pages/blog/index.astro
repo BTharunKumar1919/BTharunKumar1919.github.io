@@ -5,6 +5,7 @@ const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.dat
 ---
 <Base title="Blog | B Tharun Kumar">
   <h1>Blog</h1>
+  {posts.length === 0 && <p class="lead">Posts coming soon.</p>}
   {posts.map((p) => (
     <a class="card" style="display:block;color:inherit" href={`/blog/${p.id}/`}>
       <strong>{p.data.title}</strong><br />
