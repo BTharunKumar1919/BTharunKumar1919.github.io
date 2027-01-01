@@ -1,0 +1,26 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { blogTypes, typeSlug } from '../../../data/blogTypes';
+export function getStaticPaths() {
+  return blogTypes.map((t) => ({ params: { type: typeSlug(t.name) }, props: { t } }));
+}
+const { t } = Astro.props;
+const posts = (await getCollection('blog'))
+  .filter((p) => !p.data.draft && p.data.type === t.name)
+  .sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title={`${t.name} | Blog | B Tharun Kumar`}>
+  <p><a href="/blog/">← Blog</a></p>
+  <h1>{t.name}</h1>
+  <p class="lead">{t.desc}</p>
+  {posts.length === 0 && <p>Nothing here yet. Coming soon.</p>}
+  {posts.map((p) => (
+    <a class="card" style="display:block;color:inherit" href={`/blog/${p.id}/`}>
+      <strong>{p.data.title}</strong><br />
+      <small>{p.data.date.toLocaleDateString('en-GB', { dateStyle: 'medium' })}</small>
+      <p style="margin:.3rem 0">{p.data.description}</p>
+      {p.data.tags.map((x) => <span class="tag">{x}</span>)}
+    </a>
+  ))}
+</Base>

@@ -1,71 +1,32 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import { blogTypes, typeSlug } from '../../data/blogTypes';
 const posts = (await getCollection('blog'))
   .filter((p) => !p.data.draft)
   .sort((a, b) => +b.data.date - +a.data.date);
-const highlights = posts.filter((p) => p.data.featured).slice(0, 3);
-const types = [
-  { name: 'Story', desc: 'One experience told with what happened, what I felt, and what I learned.' },
-  { name: 'Explainer', desc: 'Something I understand well, explained in plain words.' },
-  { name: 'Project', desc: 'The story behind something I built, including what failed.' },
-  { name: 'Notes', desc: 'A few paragraphs on something interesting: a book, a paper or a trip.' },
-];
+// Highlights: featured posts first; if none are featured yet, the latest posts. Max 3.
+const featured = posts.filter((p) => p.data.featured);
+const highlights = (featured.length ? featured : posts).slice(0, 3);
 ---
 <Base title="Blog | B Tharun Kumar">
   <h1>Blog</h1>
-  <div id="types" class="grid2">
-    {types.map((t) => (
-      <button class="card tile" data-type={t.name}>
+  <div class="grid2">
+    {blogTypes.map((t) => (
+      <a class="card tile" style="color:inherit;text-decoration:none" href={`/blog/type/${typeSlug(t.name)}/`}>
         <strong>{t.name}</strong>
         <span>{t.desc}</span>
         <small>{posts.filter((p) => p.data.type === t.name).length} posts</small>
-      </button>
-    ))}
-  </div>
-  <div id="highlights">
-    {highlights.length > 0 && <h2>Highlights</h2>}
-    {highlights.map((p) => (
-      <a class="card" style="display:block;color:inherit" href={`/blog/${p.id}/`}>
-        <span class="tag">{p.data.type}</span>
-        <strong>{p.data.title}</strong><br />
-        <small>{p.data.date.toLocaleDateString('en-GB', { dateStyle: 'medium' })}</small>
-        <p style="margin:.3rem 0">{p.data.description}</p>
       </a>
     ))}
   </div>
-  <div id="results" hidden>
-    <h2 id="heading"></h2>
-    <p><button class="tag" id="back">← Back to types</button></p>
-    {posts.map((p) => (
-      <a class="card post" data-type={p.data.type} style="display:block;color:inherit" href={`/blog/${p.id}/`}>
-        <span class="tag">{p.data.type}</span>
-        <strong>{p.data.title}</strong><br />
-        <small>{p.data.date.toLocaleDateString('en-GB', { dateStyle: 'medium' })}</small>
-        <p style="margin:.3rem 0">{p.data.description}</p>
-        {p.data.tags.map((t) => <span class="tag">{t}</span>)}
-      </a>
-    ))}
-    <p id="empty" hidden>Nothing here yet. Coming soon.</p>
-  </div>
-  <script is:inline>
-    const types = document.getElementById('types');
-    const results = document.getElementById('results');
-    const hl = document.getElementById('highlights');
-    function show(type) {
-      types.hidden = true; hl.hidden = true; results.hidden = false;
-      document.getElementById('heading').textContent = type === 'all' ? 'All posts' : type;
-      let n = 0;
-      document.querySelectorAll('.post').forEach((c) => {
-        const ok = type === 'all' || c.dataset.type === type;
-        c.style.display = ok ? 'block' : 'none';
-        if (ok) n++;
-      });
-      document.getElementById('empty').hidden = n > 0;
-    }
-    document.querySelectorAll('.tile').forEach((b) => b.addEventListener('click', () => show(b.dataset.type)));
-    document.getElementById('back').addEventListener('click', () => {
-      results.hidden = true; types.hidden = false; hl.hidden = false;
-    });
-  </script>
+  {highlights.length > 0 && <h2>Highlights</h2>}
+  {highlights.map((p) => (
+    <a class="card" style="display:block;color:inherit" href={`/blog/${p.id}/`}>
+      <span class="tag">{p.data.type}</span>
+      <strong>{p.data.title}</strong><br />
+      <small>{p.data.date.toLocaleDateString('en-GB', { dateStyle: 'medium' })}</small>
+      <p style="margin:.3rem 0">{p.data.description}</p>
+    </a>
+  ))}
 </Base>
