@@ -19,10 +19,10 @@ const { Content } = await render(post);
     (function () {
       const base = 'https://tk-flow-control.goatcounter.com/counter/';
       const path = location.pathname.replace(/\/$/, '');
-      const get = (p) => fetch(base + p + '.json').then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => d.count);
+      const get = (p) => fetch(base + p + '.json').then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => d.count).catch(() => '0');
       Promise.all([get(path.slice(1)), get('read' + path)]).then(([v, r]) => {
         document.getElementById('stats').textContent = v + ' views · ' + r + ' read to the end';
-      }).catch(() => {});
+      });
     })();
   </script>
   <script is:inline>
