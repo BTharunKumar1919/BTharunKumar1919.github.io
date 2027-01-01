@@ -2,7 +2,7 @@
 import '../styles/global.css';
 const { title = 'B Tharun Kumar', description = 'Homepage of B Tharun Kumar' } = Astro.props;
 const path = Astro.url.pathname;
-const links = [['Home', '/'], ['Research', '/research/'], ['Projects', '/projects/'], ['Blog', '/blog/']];
+const links = [['Home', '/'], ['Research', '/research/'], ['Projects', '/projects/'], ['Experiences', '/experiences/'], ['Blog', '/blog/']];
 ---
 <!doctype html>
 <html lang="en">
@@ -26,7 +26,7 @@ const links = [['Home', '/'], ['Research', '/research/'], ['Projects', '/project
       </nav>
     </header>
     <main class="fade"><slot /></main>
-    <footer>© {new Date().getFullYear()} B Tharun Kumar</footer>
+    <footer>© {new Date().getFullYear()} B Tharun Kumar · <a href="https://www.linkedin.com/in/tharun-kumar-b-a95400302/" rel="noopener">LinkedIn</a></footer>
     <script is:inline>
       document.getElementById('theme').addEventListener('click', () => {
         const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';

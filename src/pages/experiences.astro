@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+// Rough structure: add entries here. Each can link to a blog post for the full story.
+const experiences = [
+  { when: '2026', kind: 'Conference', title: 'FMFP 2026, NIT Rourkela', link: '' },
+  { when: '2026', kind: 'Internship', title: 'Simulation & Development Intern, Caterpillar', link: '' },
+];
+---
+<Base title="Experiences | B Tharun Kumar">
+  <h1>Experiences</h1>
+  <p class="lead">Conferences, internships, travel and other moments, academic and personal. Structure only for now.</p>
+  {experiences.map((e) => (
+    <div class="card">
+      <small>{e.when} · {e.kind}</small><br />
+      <strong>{e.title}</strong>
+      {e.link && <div><a href={e.link}>Read the story</a></div>}
+    </div>
+  ))}
+</Base>

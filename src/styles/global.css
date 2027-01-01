@@ -37,3 +37,4 @@ footer { color: var(--muted); font-size: .9rem; padding-top: 3rem; padding-botto
 .banner::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,.72); }
 .banner { isolation: isolate; padding: .45rem 1rem; }
 .banner, .banner * { font-weight: 600; }
+.controls p { margin: .4rem 0; }

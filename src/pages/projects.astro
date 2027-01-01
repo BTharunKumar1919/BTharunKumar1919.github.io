@@ -1,29 +1,98 @@
 ---
 import Base from '../layouts/Base.astro';
-const projects = [
-  { title: 'Example project', desc: 'Replace with a one-line description.', tags: ['demo'] },
-  { title: 'Another project', desc: 'Replace with a one-line description.', tags: ['demo', 'ideas'] },
-];
-const allTags = [...new Set(projects.flatMap((p) => p.tags))];
+import { projects, researchInterests } from '../data/projects';
+const shown = projects.filter((p) => !p.hidden);
+const uniq = (xs: string[]) => [...new Set(xs)].sort();
+const topics = uniq(shown.flatMap((p) => p.topics));
+const levels = uniq(shown.map((p) => p.level));
+const colleges = uniq(shown.map((p) => p.college));
 ---
 <Base title="Projects | B Tharun Kumar">
   <h1>Projects</h1>
-  <p>
-    <button class="tag on" data-tag="all">all</button>
-    {allTags.map((t) => <button class="tag" data-tag={t}>{t}</button>)}
-  </p>
-  {projects.map((p) => (
-    <div class="card" data-tags={p.tags.join(',')}>
-      <strong>{p.title}</strong><br />{p.desc}
-    </div>
-  ))}
+
+  <div class="controls">
+    <p>Sort by:
+      <button class="tag on" data-sort="time">Timeline</button>
+      <button class="tag" data-sort="topic">Topic</button>
+    </p>
+    <p>Research interest:
+      <button class="tag on" data-filter="interest" data-value="all">all</button>
+      {researchInterests.map((t) => <button class="tag" data-filter="interest" data-value={t}>{t}</button>)}
+    </p>
+    <p>Topic:
+      <button class="tag on" data-filter="topic" data-value="all">all</button>
+      {topics.map((t) => <button class="tag" data-filter="topic" data-value={t}>{t}</button>)}
+    </p>
+    <p>Level:
+      <button class="tag on" data-filter="level" data-value="all">all</button>
+      {levels.map((t) => <button class="tag" data-filter="level" data-value={t}>{t}</button>)}
+    </p>
+    <p>College:
+      <button class="tag on" data-filter="college" data-value="all">all</button>
+      {colleges.map((t) => <button class="tag" data-filter="college" data-value={t}>{t}</button>)}
+    </p>
+  </div>
+
+  <div id="list"></div>
+  <script is:inline type="application/json" id="data" set:html={JSON.stringify(shown)} />
   <script is:inline>
-    const btns = document.querySelectorAll('button[data-tag]');
-    btns.forEach((b) => b.addEventListener('click', () => {
-      btns.forEach((x) => x.classList.toggle('on', x === b));
-      document.querySelectorAll('.card[data-tags]').forEach((c) => {
-        c.style.display = b.dataset.tag === 'all' || c.dataset.tags.split(',').includes(b.dataset.tag) ? '' : 'none';
+    const data = JSON.parse(document.getElementById('data').textContent);
+    const state = { sort: 'time', interest: 'all', topic: 'all', level: 'all', college: 'all' };
+    const list = document.getElementById('list');
+    const fmt = (p) => p.start + (p.end ? ' to ' + p.end : ' to now');
+    const card = (p) => {
+      const d = document.createElement('div');
+      d.className = 'card';
+      const t = document.createElement('strong');
+      t.textContent = p.title;
+      const when = document.createElement('div');
+      when.innerHTML = '<small></small>';
+      when.firstChild.textContent = fmt(p);
+      const tags = document.createElement('div');
+      [p.level, p.college, ...p.topics].forEach((x) => {
+        const s = document.createElement('span');
+        s.className = 'tag'; s.textContent = x; tags.appendChild(s);
       });
+      d.append(t, when, tags);
+      return d;
+    };
+    const heading = (txt) => { const h = document.createElement('h2'); h.textContent = txt; return h; };
+    function render() {
+      list.replaceChildren();
+      const items = data.filter((p) =>
+        (state.interest === 'all' || p.interests.includes(state.interest)) &&
+        (state.topic === 'all' || p.topics.includes(state.topic)) &&
+        (state.level === 'all' || p.level === state.level) &&
+        (state.college === 'all' || p.college === state.college));
+      if (state.sort === 'time') {
+        items.sort((a, b) => b.start.localeCompare(a.start));
+        let year = '';
+        items.forEach((p) => {
+          const y = p.start.slice(0, 4);
+          if (y !== year) { year = y; list.appendChild(heading(y)); }
+          list.appendChild(card(p));
+        });
+      } else {
+        const groups = {};
+        items.forEach((p) => p.topics.forEach((t) => (groups[t] = groups[t] || []).push(p)));
+        Object.keys(groups).sort().forEach((t) => {
+          list.appendChild(heading(t));
+          groups[t].forEach((p) => list.appendChild(card(p)));
+        });
+      }
+      if (!items.length) list.textContent = 'Nothing matches these filters.';
+    }
+    document.querySelectorAll('button[data-sort]').forEach((b) => b.addEventListener('click', () => {
+      state.sort = b.dataset.sort;
+      document.querySelectorAll('button[data-sort]').forEach((x) => x.classList.toggle('on', x === b));
+      render();
     }));
+    document.querySelectorAll('button[data-filter]').forEach((b) => b.addEventListener('click', () => {
+      const k = b.dataset.filter;
+      state[k] = b.dataset.value;
+      document.querySelectorAll('button[data-filter="' + k + '"]').forEach((x) => x.classList.toggle('on', x === b));
+      render();
+    }));
+    render();
   </script>
 </Base>
