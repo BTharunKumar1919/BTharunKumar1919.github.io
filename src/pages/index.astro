@@ -21,4 +21,12 @@ const featured = (await getCollection('blog')).filter((p) => p.data.featured && 
       ))}
     </>
   )}
+  <p id="visitors" style="color:var(--muted);font-size:.85rem;margin-top:3rem"></p>
+  <script is:inline>
+    // Quiet total visitor count from GoatCounter (shows nothing if unavailable).
+    fetch('https://tk-flow-control.goatcounter.com/counter/TOTAL.json')
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d) => { if (d && d.count) document.getElementById('visitors').textContent = d.count + ' visitors so far'; })
+      .catch(() => {});
+  </script>
 </Base>
