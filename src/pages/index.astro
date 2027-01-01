@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const featured = (await getCollection('blog')).filter((p) => p.data.featured && !p.data.draft).sort((a, b) => +b.data.date - +a.data.date);
 ---
 <Base>
   <h1>Hi, I'm Tharun.</h1>
@@ -9,4 +11,14 @@ import Base from '../layouts/Base.astro';
   <a class="card" style="display:block;color:inherit" href="/research/"><strong>Research</strong><br />Fluid and thermal systems, estimation and control</a>
   <a class="card" style="display:block;color:inherit" href="/projects/"><strong>Projects</strong><br />Things I've built</a>
   <a class="card" style="display:block;color:inherit" href="/blog/"><strong>Blog</strong><br />Notes, experiences and random topics</a>
+  {featured.length > 0 && (
+    <>
+      <h2>Highlighted posts</h2>
+      {featured.map((p) => (
+        <a class="card" style="display:block;color:inherit" href={`/blog/${p.id}/`}>
+          <span class="tag">{p.data.type}</span> <strong>{p.data.title}</strong><br />{p.data.description}
+        </a>
+      ))}
+    </>
+  )}
 </Base>

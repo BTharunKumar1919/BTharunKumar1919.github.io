@@ -2,14 +2,15 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
+  const posts = (await getCollection('blog')).filter((p) => !p.data.draft);
   return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
 }
 const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 <Base title={`${post.data.title} | B Tharun Kumar`} description={post.data.description}>
-  <h1>{post.data.title}</h1>
+  <p><span class="tag">{post.data.type}</span></p>
+  <h1 style="margin-top:.5rem">{post.data.title}</h1>
   <p class="lead">{post.data.date.toLocaleDateString('en-GB', { dateStyle: 'long' })}</p>
   <Content />
 </Base>
