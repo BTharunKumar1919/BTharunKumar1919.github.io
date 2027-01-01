@@ -13,6 +13,18 @@ const { Content } = await render(post);
   <h1 style="margin-top:.5rem">{post.data.title}</h1>
   <p class="lead">{post.data.date.toLocaleDateString('en-GB', { dateStyle: 'long' })}</p>
   <Content />
+  <p id="stats" style="color:var(--muted);font-size:.85rem;margin-top:3rem"></p>
+  <script is:inline>
+    // Show this post's view and read counts (from GoatCounter); stays empty if unavailable.
+    (function () {
+      const base = 'https://tk-flow-control.goatcounter.com/counter/';
+      const path = location.pathname.replace(/\/$/, '');
+      const get = (p) => fetch(base + p + '.json').then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => d.count);
+      Promise.all([get(path.slice(1)), get('read' + path)]).then(([v, r]) => {
+        document.getElementById('stats').textContent = v + ' views · ' + r + ' read to the end';
+      }).catch(() => {});
+    })();
+  </script>
   <script is:inline>
     // Counts a "read" once when a visitor scrolls ~70% through the post. No personal data.
     let counted = false;
@@ -21,7 +33,7 @@ const { Content } = await render(post);
       const h = document.documentElement;
       if ((scrollY + innerHeight) / h.scrollHeight >= 0.7 && window.goatcounter && window.goatcounter.count) {
         counted = true;
-        window.goatcounter.count({ path: 'read' + location.pathname, title: 'Read: ' + document.title, event: true });
+        window.goatcounter.count({ path: 'read' + location.pathname.replace(/\/$/, ''), title: 'Read: ' + document.title, event: true });
       }
     }, { passive: true });
   </script>

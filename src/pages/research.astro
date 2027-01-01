@@ -10,8 +10,10 @@ const areas = [
 <Base title="Research | B Tharun Kumar">
   <h1>Research interests</h1>
   <p class="lead">Modeling, estimation and control of fluid and thermal systems.</p>
-  {areas.map((a) => (
-    <div class="card"><strong>{a.title}</strong><br />{a.desc}</div>
-  ))}
+  <div class="grid2">
+    {areas.map((a) => (
+      <div class="card tile"><strong>{a.title}</strong><span>{a.desc}</span></div>
+    ))}
+  </div>
   <p>I'm a final-year undergraduate at IIT Madras, working towards these interests. Publications, talks and teaching will be added here as they happen.</p>
 </Base>
