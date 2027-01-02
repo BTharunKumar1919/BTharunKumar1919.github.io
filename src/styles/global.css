@@ -57,3 +57,7 @@ button.tile { cursor: pointer; }
   h1 { font-size: 1.8rem; }
   .banner { font-size: .75rem; }
 }
+
+.filters { margin: 1rem 0; }
+.filters > summary { cursor: pointer; display: inline-block; list-style: none; padding: .15rem .9rem; }
+.filters > summary::-webkit-details-marker { display: none; }

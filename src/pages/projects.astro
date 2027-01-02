@@ -11,6 +11,8 @@ const colleges = uniq(shown.map((p) => p.college));
 <Base title="Projects | B Tharun Kumar">
   <h1>Projects</h1>
 
+  <details class="filters">
+    <summary class="tag">Filter and sort</summary>
   <div class="controls">
     <p>Sort by:
       <button class="tag on" data-sort="time">Timeline</button>
@@ -33,6 +35,7 @@ const colleges = uniq(shown.map((p) => p.college));
       {colleges.map((t) => <button class="tag" data-filter="college" data-value={t}>{t}</button>)}
     </p>
   </div>
+  </details>
 
   <h2 style="margin-top:1.5rem">Highlights</h2>
   <div id="list"></div>
