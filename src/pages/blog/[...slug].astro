@@ -12,7 +12,7 @@ const { Content } = await render(post);
   <p><span class="tag">{post.data.type}</span></p>
   <h1 style="margin-top:.5rem">{post.data.title}</h1>
   <p class="lead">{post.data.date.toLocaleDateString('en-GB', { dateStyle: 'long' })}</p>
-  <Content />
+  <div class="post-body"><Content /></div>
   <p id="stats" style="color:var(--muted);font-size:.85rem;margin-top:3rem"></p>
   <script is:inline>
     // Show this post's view and read counts (from GoatCounter); stays empty if unavailable.
@@ -36,5 +36,27 @@ const { Content } = await render(post);
         window.goatcounter.count({ path: 'read' + location.pathname.replace(/\/$/, ''), title: 'Read: ' + document.title, event: true });
       }
     }, { passive: true });
+  </script>
+  <div id="aside-pop" role="dialog" aria-label="Side thought" hidden>
+    <button type="button" id="aside-close" aria-label="Close">×</button>
+    <p id="aside-text"></p>
+  </div>
+  <script is:inline>
+    (function () {
+      const pop = document.getElementById('aside-pop');
+      const txt = document.getElementById('aside-text');
+      let open = null;
+      function close() { pop.hidden = true; if (open) open.setAttribute('aria-expanded', 'false'); open = null; }
+      document.querySelectorAll('.aside-dot').forEach((d) => d.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (open === d) return close();
+        close();
+        txt.textContent = d.nextElementSibling.textContent;
+        pop.hidden = false; open = d; d.setAttribute('aria-expanded', 'true');
+      }));
+      document.getElementById('aside-close').addEventListener('click', close);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+      document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target)) close(); });
+    })();
   </script>
 </Base>
