@@ -3,6 +3,7 @@ title: Starting my own website
 date: 2027-01-02
 description: My first few steps towards making my own personal website.
 type: Story
+intro: true
 tags: [personal, meta]
 ---
 

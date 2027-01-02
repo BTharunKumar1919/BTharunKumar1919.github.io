@@ -10,6 +10,7 @@ const blog = defineCollection({
     type: z.enum(['Story', 'Explainer', 'Project', 'Notes']).default('Notes'),
     tags: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
+    intro: z.boolean().default(false), // intro: true = shown above the type tiles on the Blog page
     draft: z.boolean().default(false), // draft: true = not published
   }),
 });

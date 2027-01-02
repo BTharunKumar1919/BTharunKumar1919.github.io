@@ -73,3 +73,5 @@ html:not(.js) .aside-dot { display: none; }
 #aside-pop { position: fixed; left: 50%; bottom: 1.25rem; transform: translateX(-50%); width: min(520px, calc(100vw - 2rem)); background: var(--bg); color: var(--fg); border: 1px solid var(--accent); border-radius: 12px; padding: 1rem 2.5rem 1rem 1.25rem; box-shadow: 0 8px 30px rgba(0,0,0,.35); z-index: 50; animation: fade .25s ease both; }
 #aside-pop p { margin: 0; font-style: italic; }
 #aside-close { position: absolute; top: .4rem; right: .6rem; background: none; border: 0; color: var(--muted); font-size: 1.4rem; cursor: pointer; line-height: 1; }
+
+.post-body p { text-align: justify; hyphens: auto; }
