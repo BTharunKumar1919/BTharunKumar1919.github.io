@@ -7,11 +7,14 @@ export async function getStaticPaths() {
 }
 const { post } = Astro.props;
 const { Content } = await render(post);
+const words = (post.body || '').replace(/\{\{|\}\}/g, ' ').split(/\s+/).filter(Boolean).length;
+const minutes = Math.max(1, Math.round(words / 200));
 ---
 <Base title={`${post.data.title} | B Tharun Kumar`} description={post.data.description}>
   <p><span class="tag">{post.data.type}</span></p>
   <h1 style="margin-top:.5rem">{post.data.title}</h1>
-  <p class="lead">{post.data.date.toLocaleDateString('en-GB', { dateStyle: 'long' })}</p>
+  <p class="lead">{post.data.date.toLocaleDateString('en-GB', { dateStyle: 'long' })} · {minutes} min read</p>
+  <p>{post.data.tags.map((t) => <span class="tag">{t}</span>)}</p>
   <div class="post-body"><Content /></div>
   <p id="stats" style="color:var(--muted);font-size:.85rem;margin-top:3rem"></p>
   <script is:inline>
