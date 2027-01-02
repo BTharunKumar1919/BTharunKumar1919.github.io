@@ -21,8 +21,7 @@ I am still in the early stages may make some changes here and there. I also inte
 
 I think from now on you can expect more blogs from time to time on stuff like some of my projects such as the LVAD, my official travel experiences such as conferences and stuff, my graduate application experience and so on. I’ll add posts with a coming soon board as they progress.
 
-I hope you guys will enjoy the behind-the-scenes picture of mine. Let’s see where this journey takes us.
+I hope you guys will enjoy the behind-the-scenes picture of my life: the struggles, the achievements, the support. Bear with some of the imperfections in the site, it will keep on evolving, and you will prolly find new mistakes come and go like clockwork, but I guess that is how life is. Let’s see where this journey takes us.
 
 Signing Off  
-Yours Truly  
 Tharun {{Damn I feel like I should add one of those gifs where the person raises his top hat the one from LOTM would be great}}

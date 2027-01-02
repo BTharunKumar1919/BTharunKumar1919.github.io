@@ -52,12 +52,17 @@ const minutes = Math.max(1, Math.round(words / 200));
       let open = null;
       function close() { pop.hidden = true; if (open) open.setAttribute('aria-expanded', 'false'); open = null; }
       function place(d) {
-        if (mobile.matches) { pop.style.left = pop.style.top = ''; return; }   // bottom sheet via CSS
+        const vw = document.documentElement.clientWidth;
         const r = d.getBoundingClientRect();
-        const w = pop.offsetWidth;
-        const left = Math.min(Math.max(12, r.left + scrollX - w / 2), document.documentElement.clientWidth - w - 12 + scrollX);
-        pop.style.left = left + 'px';
+        let w, left;
+        if (mobile.matches) { w = vw - 24; left = 12; }
+        else { w = Math.min(360, vw - 24); left = Math.min(Math.max(12, r.left - w / 2), vw - w - 12); }
+        pop.style.width = w + 'px';
+        pop.style.left = (left + scrollX) + 'px';
         pop.style.top = (r.bottom + scrollY + 10) + 'px';
+        // make sure the whole note is visible, wherever the dot sits on screen
+        const b = pop.getBoundingClientRect();
+        if (b.bottom > innerHeight - 8) scrollBy({ top: b.bottom - innerHeight + 16, behavior: 'smooth' });
       }
       document.querySelectorAll('.aside-dot').forEach((d) => d.addEventListener('click', (e) => {
         e.stopPropagation();
