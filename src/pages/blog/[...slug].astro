@@ -47,6 +47,7 @@ const minutes = Math.max(1, Math.round(words / 200));
   <script is:inline>
     (function () {
       const pop = document.getElementById('aside-pop');
+      document.body.appendChild(pop);   // outside the animated <main>, so positions are relative to the page
       const txt = document.getElementById('aside-text');
       const mobile = matchMedia('(max-width: 600px)');
       let open = null;
