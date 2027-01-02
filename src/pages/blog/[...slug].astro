@@ -48,18 +48,29 @@ const minutes = Math.max(1, Math.round(words / 200));
     (function () {
       const pop = document.getElementById('aside-pop');
       const txt = document.getElementById('aside-text');
+      const mobile = matchMedia('(max-width: 600px)');
       let open = null;
       function close() { pop.hidden = true; if (open) open.setAttribute('aria-expanded', 'false'); open = null; }
+      function place(d) {
+        if (mobile.matches) { pop.style.left = pop.style.top = ''; return; }   // bottom sheet via CSS
+        const r = d.getBoundingClientRect();
+        const w = pop.offsetWidth;
+        const left = Math.min(Math.max(12, r.left + scrollX - w / 2), document.documentElement.clientWidth - w - 12 + scrollX);
+        pop.style.left = left + 'px';
+        pop.style.top = (r.bottom + scrollY + 10) + 'px';
+      }
       document.querySelectorAll('.aside-dot').forEach((d) => d.addEventListener('click', (e) => {
         e.stopPropagation();
         if (open === d) return close();
-        close();
+        close();                                   // only one note open at a time
         txt.textContent = d.nextElementSibling.textContent;
         pop.hidden = false; open = d; d.setAttribute('aria-expanded', 'true');
+        place(d);
       }));
       document.getElementById('aside-close').addEventListener('click', close);
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
       document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target)) close(); });
+      addEventListener('resize', () => { if (open) place(open); });
     })();
   </script>
 </Base>
